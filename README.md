@@ -1,2 +1,3 @@
 # Mango-Dotfiles
-MY mid dotfiles for mangoWM with matugem
+MY mid dotfiles for mangoWM with matugen
+
