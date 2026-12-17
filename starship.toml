@@ -1,0 +1,177 @@
+# Starship - Matugen (sincronizado com wallpaper-selector/matugen)
+
+format = """
+ [](#c4c9b1)\
+$os\
+$username\
+[](bg:#c6c8b8 fg:#c4c9b1)\
+$directory\
+[](fg:#c6c8b8 bg:#c2caaa)\
+$git_branch\
+$git_status\
+[](fg:#c2caaa bg:#2a2a28)\
+$c\
+$golang\
+$java\
+$nodejs\
+$python\
+$rust\
+$deno\
+[](fg:#2a2a28 bg:#444937)\
+$docker_context\
+$kubernetes\
+$cmd_duration\
+$battery\
+$time\
+[](fg:#444937)\
+$line_break$character"""
+
+add_newline = false
+command_timeout = 2000
+scan_timeout = 50
+
+[username]
+show_always = true
+style_user = "bg:#c4c9b1 fg:#2e3222 bold"
+style_root = "bg:#ffb4ab fg:#690005 bold"
+format = '[ $user ]($style)'
+disabled = false
+
+[os]
+style = "bg:#c4c9b1 fg:#2e3222 bold"
+format = "[ $symbol ]($style)"
+disabled = true
+
+[directory]
+style = "bg:#c6c8b8 fg:#2f3227 bold"
+format = "[ 󰋜 $path ]($style)"
+truncation_length = 4
+truncation_symbol = "…/"
+home_symbol = "~"
+read_only = " 󰌾"
+read_only_style = "bg:#c6c8b8 fg:#ffb4ab"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = "󰇚 "
+"Music" = "󰎈 "
+"Pictures" = "󰋩 "
+"Desktop" = "󰧨 "
+"Projects" = "󰲋 "
+".config" = "󱁤 "
+
+[git_branch]
+symbol = "🌱 "
+style = "bg:#c2caaa fg:#2c331c bold"
+format = '[ $symbol$branch ]($style)'
+
+[git_status]
+style = "bg:#c2caaa fg:#2c331c"
+format = '[$all_status$ahead_behind ]($style)'
+conflicted = "󰞇 ${count}"
+deleted = "🗑 ${count}"
+modified = "󱇨 ${count}"
+renamed = "󰑕 ${count}"
+staged = " ${count}"
+untracked = "❓ ${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+
+[c]
+symbol = " "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_extensions = ["c", "h"]
+
+[golang]
+symbol = " "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_extensions = ["go"]
+
+[java]
+symbol = " "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_extensions = ["java", "class", "jar"]
+
+[nodejs]
+symbol = " "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_files = ["package.json", ".nvmrc"]
+
+[python]
+symbol = " "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_extensions = ["py"]
+python_binary = ["python", "python3", "python2"]
+
+[rust]
+symbol = " "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_extensions = ["rs"]
+
+[deno]
+symbol = "🦕 "
+style = "bg:#2a2a28 fg:#e5e2de bold"
+format = '[ $symbol$version ]($style)'
+detect_extensions = ["ts", "tsx", "js"]
+
+[docker_context]
+symbol = " "
+style = "bg:#444937 fg:#e0e5cc bold"
+format = '[ $symbol$context ]($style)'
+only_with_files = true
+
+[kubernetes]
+symbol = "󱃾 "
+style = "bg:#444937 fg:#e0e5cc bold"
+format = '[ $symbol$context ]($style)'
+disabled = false
+
+[cmd_duration]
+min_time = 2_000
+style = "bg:#444937 fg:#e0e5cc bold"
+format = '[ 󰔛 $duration ]($style)'
+
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol = "󰁽 "
+empty_symbol = "󰂎 "
+format = "[ $symbol$percentage ]($style)"
+
+[[battery.display]]
+threshold = 20
+style = "bg:#444937 fg:#ffb4ab bold"
+
+[[battery.display]]
+threshold = 50
+style = "bg:#444937 fg:#e0e5cc bold"
+
+[[battery.display]]
+threshold = 100
+style = "bg:#444937 fg:#e0e5cc bold"
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:#444937 fg:#e0e5cc bold"
+format = '[ 󰅐 $time ]($style)'
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = '[❯](bold #c4c9b1)'
+error_symbol = '[❯](bold #ffb4ab)'
+vimcmd_symbol = '[❮](bold #c2caaa)'
+vimcmd_replace_one_symbol = '[❮](bold #c6c8b8)'
+vimcmd_replace_symbol = '[❮](bold #c6c8b8)'
+vimcmd_visual_symbol = '[❮](bold #c4c9b1)'

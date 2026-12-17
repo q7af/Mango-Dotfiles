@@ -1,0 +1,41 @@
+window {
+  margin: 0;
+  border: 1px solid #c4c9b1;
+  border-radius: 0;
+  background-color: #131311;
+}
+
+#input {
+  margin: 6px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 0;
+  background-color: #20201d;
+  color: #e5e2de;
+}
+
+#inner-box { margin: 4px; }
+#outer-box { margin: 4px; border: none; }
+#scroll { margin: 4px; }
+
+#text {
+  margin: 4px 6px;
+  color: #e5e2de;
+}
+
+#entry {
+  border-radius: 0;
+  background-color: transparent;
+  color: #e5e2de;
+}
+
+#entry:selected {
+  background-color: #444937;
+  border-radius: 0;
+  outline: none;
+}
+
+#text:selected {
+  color: #e0e5cc;
+  text-decoration: none;
+}

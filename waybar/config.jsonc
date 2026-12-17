@@ -1,0 +1,61 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "margin": 0,
+    "spacing": 0,
+
+    "modules-left": ["custom/void", "dwl/tags", "mpd"],
+    "modules-center": ["clock"],
+    "modules-right": ["network", "pulseaudio", "tray"],
+
+    "custom/void": {
+        "format": "",
+        "on-click": "wofi --show drun",
+        "tooltip": false
+    },
+
+"dwl/tags": {
+    "num-tags": 9,
+    "tag-labels": ["●", "●", "●", "●", "●", "●", "●", "●", "●"]
+},
+
+    "mpd": {
+        "format": "󰎈 {title}",
+        "format-paused": "󰏤 {title}",
+        "format-stopped": "",
+        "max-length": 25,
+        "on-click": "mpc toggle",
+        "on-scroll-up": "mpc next",
+        "on-scroll-down": "mpc prev"
+    },
+
+    "clock": {
+        "format": "{:%H:%M  •  %a %d/%m}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format": "{ifname}: {ipaddr}"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 6
+    }
+}
